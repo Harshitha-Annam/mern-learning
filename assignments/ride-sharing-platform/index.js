@@ -84,18 +84,21 @@ function requestRide(riderId, distance)
     const rider = RIDERS.filter(el => el.id === riderId)[0];
     // console.log(rider);
     let driver = matchDriver(DRIVERS); // match available dirver
-    if(!driver)
+    // console.log(driver)
+    if(driver === null)
     {
-        return "No Drivers Available";  // error - no dirvers are available
+        console.log("No Drivers Available");
+        return;  // error - no dirvers are available
     }
     // console.log(driver);
     let totalFare = calculateFare(distance, 20); // calculate total fare for the ride
     // console.log(totalFare);
     let processed = processPayment(rider, totalFare); // processing payment
     // console.log(processed);
-    if(!processed)
+    if(processed === null)
     {
-        return "Insufficient funds!"; // error while processing payment
+        console.log("Insufficient funds!");
+        return; // error while processing payment
     }
 
     let ride = createRide(rider, driver, distance, totalFare); // creating a new ride object - confirming ride
@@ -107,8 +110,14 @@ function requestRide(riderId, distance)
     console.log("Updated Rider: ", processed);
 
     console.log("Updated driver: ", savedRide.driver);
+    // console.log(RIDES);
+    // console.log(RIDERS);
+    // console.log(DRIVERS);
 
 }
 
 
+requestRide("R001", 10);
+requestRide("R001", 10);
+requestRide("R001", 10);
 requestRide("R001", 10);
