@@ -1,0 +1,16 @@
+--JavaScript is a dynamically typed or loosely typed langugage the datatype changes based on the value stored in the variable.
+
+--In dynamically typed languages like JavaScript, the type of a variable is determined at runtime based on the current value it holds rather than being fixed or declared upfront.
+
+--Variables in JavaScript can hold values of any type at different times, such as a number, then a string, then an object, all assigned to the same variable name without error.
+
+--This means JavaScript performs type checking dynamically during program execution rather than at compile-time, providing flexibility but potentially leading to runtime errors if types are misused.
+
+-- supports variant datatypes.
+
+-- prompt dialouge  returns string type it treats every input value as a string type
+-- concurrent and parallel execution in JavaScript
+-- callback functions in JavaScript
+-- parseInt   ---> converts string formatted int value to int.
+-- parseFloat ---> converts string converted float value to float.
+

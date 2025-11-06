@@ -1,0 +1,21 @@
+DOM (Document Object Model)
+----------------------------------
+
+-> Object Model : decomposing an object into pieces and arranging those pieces in hierarchial fashion.
+-> what ever html code is written entirely is treated as an object.
+-> root -> 1.head 2. body 
+-> body -> (h1, p, img, span, div, h2, a)
+-> div => (h1, p, img, div, span, h2, a etc)
+-> h1=> welcome to web, (any text)
+-> the html document is stored in the browser memory in the form of an object called as Document Object Model.
+-> BOM => Browser Object Model - frames, windows, history
+
+
+Events
+------------
+
+-> Event is an action performed by the user on the webpage. (User interaction with the website)
+-> click, hover, scroll, input, mouseover, mousemove,keypress, keyup, keydown, check, select.
+-> onclick, onkeypress, onkeydown, onmouseover, onkeyup, onchange, onmousemove.
+
+<body onload="first.focus()"></body>

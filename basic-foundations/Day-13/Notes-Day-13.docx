@@ -1,0 +1,17 @@
+topics
+-------
+
+-> Classic functions
+-> Anonymous functions
+-> Arrow functions
+-> First class functions
+-> Higher Order functions
+-> Callbacks
+
+-> DOM - tree datastructure
+-------------------------------
+
+-> DOM manipulation - using javascript
+-> script should always run after the entire html document is loaded - reason why script tag is always placed at the bottom
+-> 
+

@@ -1,0 +1,272 @@
+for(let a of arguments)
+{
+    console.log(a);
+}
+
+
+function test()
+{
+    for(let a of arguments)
+    {
+        console.log(a); // arguments is an array maintained internally for every array
+
+        // older way of working with variable number of arguments (no longer used - old way)
+    }
+}
+
+ 
+test(10, 20, 30, 40);
+
+----------------ARROW FUNCTIONS------------------------(Anonymous functions)
+
+fat arrow ( => )
+
+const squareArrowFunction = (x) => x*x; // { return x*x} - if flower braces are used return statement must exist
+
+if there is only one argument parantheses is optional
+const square = x => x*x;
+const square = (x) => x * x;
+const square = (x) => {return x*x};
+const square = (x) => return x*x; // if one statement {} is optional 
+
+console.log(square(6)); //36
+
+-> if there is more than one argument, then use parantheses
+
+const sum = funciton(x, y)
+{
+    return x+y;
+}
+
+const sum = (x, y) => x + y;
+
+** Power function
+------------------------
+
+const power = function(x, n)
+{
+    let ans = 1;
+    for(; n >= 1; n--)
+    {
+        ans *= x;
+    }
+    return ans;
+}
+
+// arrow function version
+
+const power = (x, n) => {
+    let ans = 1;
+    for(; n >= 1; n--)
+    {
+        ans *= x;
+    }
+    return ans;
+}
+
+console.log(power(5,3));
+
+
+-------------Advantage of Arrow Functions------------------------------
+
+-> we can pass arrow functions as an argument to another function call.
+-> const sumOfTwoNumbers = (a,b) => a + b;
+
+-> const sumOfThreeIntegers = (x,y, sumOfTwoNumbers) => {
+    return x + y + sumOfTwoNumbers(x,y);
+}
+
+-> function sum3(x, y, z)
+{
+    const sum = (x, y) => x + y;
+    const sum3val = sum(x,y) + z;
+    return sum3val;
+}
+
+console.log(sum3(3, 4, 5));
+
+const threeIntegersSum = function(x,y,z)
+{
+    const towIntegersSum = (x,y) =>
+    {
+        return x + y;
+    }
+    return towIntegersSum(x,y) + z;
+}
+
+-> advantage of arrow functions is that they can be passed to the function as arguments
+
+Even a function definition can be passed as argument to another function call.
+
+const sumOfThreeIntegers = function(x, y, z, sum)
+{
+    return sum(x,y) + z;
+}
+
+sumOfThreeIntegers(100, 200, 300, (x, y) => x + y);
+
+
+const sqr = (x) => x*x;
+
+const cube = function(x,sqr) {
+
+    return sqr(x)*x;
+
+}
+console.log(cube(5, sqr));
+
+-> event loop 
+-> microtask queue
+-> macrotask queue
+
+
+-> JavaScript suppports only two collections - set and map
+-> set - is a collection of elements which are values where each value is unique.
+-> map - is a collection of key value pairs and each key is unique.
+
+
+SET 
+-------------------
+-> set is a collection which allows us to store a group of unique values.
+-> does not allow storing of duplicate values.
+-> add(el)
+-> delete(el)
+-> size - is a property 
+-> clear() - clears entire set leaving it empty
+-> has(el)
+->  elements stored in non indexed manner.
+
+
+forEach vs map — Key Difference
+-----------------------------------
+Feature	                                    forEach()	                                            map()
+Purpose	             To iterate over an array and perform side effects 
+                    (like logging, updating DOM, etc.)	                To transform each element and create a new array
+Return value	           ❌ Returns undefined	                                ✅ Returns a new array
+Mutates original array	   ❌ No (unless you manually modify elements)	       ❌ No (creates new array)
+Common use case	           Running code for each item (side effects)	     Creating a new transformed array
+
+
+🧩 Example 1 — Using forEach()
+--------------------------------
+
+
+const numbers = [1, 2, 3];
+const doubled = numbers.forEach(num => num * 2);
+
+console.log(doubled); // ❌ undefined
+
+
+✅ Explanation:
+------------------
+
+forEach just runs the callback for each item.
+
+It does not return a new array.
+
+If you want to actually collect results, you’d have to do it manually:
+
+const result = [];
+numbers.forEach(num => result.push(num * 2));
+console.log(result); // [2, 4, 6]
+
+🧩 Example 2 — Using map()
+-----------------------------------
+
+const numbers = [1, 2, 3];
+const doubled = numbers.map(num => num * 2);
+
+console.log(doubled); // ✅ [2, 4, 6]
+
+
+✅ Explanation:
+--------------------
+
+map calls your callback for each element.
+
+It collects all return values into a new array.
+
+🧠 Summary Shortcut:
+------------------------
+
+You need to...	                                            Use
+Just do something for each item	                        forEach()
+Transform each item into a new value	                   map()
+
+
+⚠️ Common Mistake
+------------------
+const result = numbers.forEach(num => num * 2);
+console.log(result); // undefined ❌
+
+
+→ Many beginners expect forEach to return a new array like map, but it doesn’t.
+
+💬 In plain English:
+
+forEach = “Do something with each item”
+
+map = “Make a new array from each item”
+
+
+
+
+-> set can also be created using Shortcut 
+
+let st = new Set([10, 20, 30, 40, 50]);
+
+Map 
+--------------------------
+
+-> Map is a container which stores key value pairs as elements.
+
+MAP METHODS
+---------------------
+
+-> set() - used to add key value pair to map
+-> get() - get is used to retrieve a value by passing key as argument
+-> size - returns the number of elements present in the map
+-> has() - returns if true if the key exists in the map (returns the counter part called value of the given key)
+-> delete() - deletes a key value pair if the passed key exists
+-> values() - returns all the values of the map
+-> keys() - returns all the keys of the map
+-> entries() - returns all key value pairs
+
+-> keys must be unique always other wise the previous value will be overridden.
+
+{
+    userId : password
+}
+-> passwords can be the same but userIds must always be unique.
+-> indexing with key doesnt work for Map in JavaScript.
+-> if key is not present the get function returns unefined and returns the value for the key if its present.
+
+let map = new Map();
+
+map.set('harshitha@gmail.com', 'harshitha200024wheb');
+map.set('harshi@2232gmail', 'haehuefsfnurefbjdf');
+map.set('harsha@gmail.com', 'hsuhfeucbunfjaurheurd');
+
+console.log(map.get('harshitha@gmail.com'));
+console.log(map.size);
+// using has
+// returns true if key exists otherwise returns false
+console.log(map.has('harshitha@gmail.com'));
+console.log(map.has('harshith@gmail.com'));
+
+// map.delete(key) - entire key value pair is deleted if key is found if the key exists
+
+console.log(map.delete('harsha@gmail.com'));
+
+
+// Adding a key value pair even if the key already exists will update the previous value to new value
+map.set('harshi@2232gmail', 'adjcydbckdjf');
+
+console.log(map);
+
+console.log(map.values())
+
+// While adding a key value pair, in case the key already exists, 
+// the keys counter part will be updated with the passed value
+
+

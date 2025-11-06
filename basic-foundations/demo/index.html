@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="body">
+    
+    
+    <script>
+        const salaar = function xyz() {
+            console.log("This is a function");
+            // return 5;
+            // xyz();
+        };
+        // xyz(); // error xyz does not exist
+        salaar();
+        // console.log("salaar function ",salaar);
+        // const result = salaar();
+        // console.log("function result",result);
+
+        (function () {
+            console.log("test function");
+            
+        })();
+
+       const arr = () => {
+        console.log("Hello");
+        arr();
+       }
+
+       arr();
+    </script>
+</body>
+</html>

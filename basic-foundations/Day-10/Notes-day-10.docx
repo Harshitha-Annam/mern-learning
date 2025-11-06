@@ -1,0 +1,17 @@
+-> setTimeout
+
+
+-> setInterval(function, integer(in milliseconds))
+-> returns a value/id
+
+-> clearInterval(value/id)
+
+-> setInterval and setTimeout have some special importance in javascript.
+
+-> for the sake of concurrent execution, we keep some function calls in settimeout and give 0 milliseconds.
+
+-> JS Engine maintains stack, micro task queue and macro task queue.
+
+-> console.log are sent to stack and settimeout is sent to macrotask queue.
+-> Promise objects are stored in microtaskqueue.
+-> priority is given to stack then microtask queue and then macro taskqueue.

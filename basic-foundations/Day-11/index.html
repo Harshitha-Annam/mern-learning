@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-11</title>
+    <!-- to separate html and javascript part script tags are recommended to be written in head tag near the meta data -->
+    <!-- <script src="./script.js"></script> -->
+     <script type="text/javascript">
+        window.onload = function () {
+
+        // document.write("Hello World!"); // wipes out entire html code so raises adding onclick to null error
+        function function1(){
+            alert("Clicked");
+        }
+
+        function function2()
+        {
+            alert("Function 2");
+        }
+        const btn1 = document.getElementById('btn-1');
+        btn1.onclick = abc;
+        function abc(){
+            alert('abc');
+            window.history.go(-2);
+
+        }
+        //  history is maintained in the form of array
+        function forward(){
+            window.history.forward();
+        }
+        function back(){
+            window.history.back();
+        }
+
+
+        // negative forward poitive backward
+        const newBtn = document.createElement('button');
+        newBtn.textContent = "Dynamically Added Button";
+        document.querySelector('body').appendChild(newBtn);
+        btn1.addEventListener('click', function1);
+        btn1.addEventListener('click', function2);
+        setTimeout(() => {
+            btn1.removeEventListener('click', function2);
+        }, 10000);
+        document.getElementById('flipkart').addEventListener('click', () => {
+            window.open('https://www.flipkart.com', "", 'width="500px", height="500px"');
+        })
+        document.getElementById('forward').addEventListener('click', forward);
+        document.getElementById('back').addEventListener('click', back)
+}
+     </script>
+</head>
+<body>
+    <!-- calling two functions for one event -->
+    <button type="button"  id="btn-1">Click</button>
+    <button id="flipkart">Go to Flipkart</button>
+    <button id="forward">forward</button>
+    <button id="back">backward</button>
+    
+</body>
+</html>

@@ -1,0 +1,220 @@
+Day - 4 25-09-2025
+-------------------
+1. WAP to find the sum of digits in a number
+
+let num = parseInt(prompt("Enter a number:"));
+
+let s = 0;
+
+while(num != 0)
+{
+    let last = num % 10;
+    s += last;
+    num = Math.round(num/10);  ---> first option
+    num = parseInt(num /10); ----> second option
+}
+alert(s);
+
+----------------------------------------------------
+
+2. WAP to reverse a given number
+
+let num = parseInt(prompt("Enter a number:"));
+let reverse = 0;
+while(anum != 0)
+{
+    let last = anum % 10;
+    console.log(last);
+    reverse = reverse*10 + last;
+    console.log(reverse);
+    anum = parseInt(anum / 10);
+}
+alert(reverse);
+
+II. do while Loop:
+------------------
+--> loop executes ateast once depending on the condition
+--> the condition is checked on the exit unlike while loop where its checked at the entry
+--> exit controlled loop
+
+let i = 1;
+do {
+    console.log(i);
+    i++;
+}
+while(i <= 5);
+
+i = 6;
+do {
+    console.log(i); // prints 6
+}
+while(i <= 5);
+
+--> even if the condition does not hold since its not checked during entry the block executes once and prints 6
+
+
+1. WAP to find the factorial of a given number
+
+let fact = 1;
+let n = parseInt(prompt("Enter n:"))
+if(n == 0 || n == 1) alert(1);
+else
+{
+while(n > 1)
+{
+    fact *= n;
+    n--;
+}
+alert(fact); }
+
+
+Homework Assignment 
+--------------------------
+2. WAP to find if a given number is prime or not
+3. WAP to fing whether the given number is armstrong number or not
+4. WAP to find whether the given number is perfect number or not
+
+III. For Loop
+------------------------------
+
+for(initialization; condition check; increment/decrement/multi/div)
+{
+    // inititalixation - done only once in the lifetime of the loop
+    // condition check - on every  iteration
+    // increment/decrement/multi/div -- on every iteration
+}
+ example: for(let i =0; i < n; i++)
+ {
+    console.log(i);
+ }
+
+ 
+let x = 10;
+for( let i = 1; i <= 10; i++)
+{
+    document.write("<br>Hello" + i);
+}
+console.log(i) // not defined 
+// if i is declared using var then it prints 11
+
+
+IV. NESTED LOOPS
+-------------------------
+
+Patterns
+-------------
+1
+12
+123
+1234
+12345         
+
+1
+22
+333
+4444
+55555
+
+Homework Assignment
+-------------------
+1. WAP to print the single digit sum og digits of the given number
+2. WAP to print prime numbers between the range 1 to 1000
+
+V. DATE OBJECT
+---------------
+let date = new Date();
+// takes date from system if the date and time in system is wrong it gives wrong
+There are methods to access the year, month and so on from the Date object:
+
+1.getFullYear()
+Get the year (4 digits)
+2.getMonth() 
+Get the month, from 0 to 11.
+3.getDate()
+Get the day of month, from 1 to 31, the name of the method does look a little bit strange.
+4.getHours(), 
+5.getMinutes(), 
+6.getSeconds(), 
+7.getMilliseconds()
+
+Additionally, we can get a day of week:
+
+8. getDay()
+Get the day of week, from 0 (Sunday) to 6 (Saturday). The first day is always Sunday, in some countries that’s not so, but can’t be changed.
+All the methods above return the components relative to the local time zone.
+
+There are also their UTC-counterparts, that return day, month, year and so on for the time zone UTC+0: getUTCFullYear(), getUTCMonth(), getUTCDay(). Just insert the "UTC" right after "get".
+
+
+
+VI. ARRAYS
+-------------------
+
+-> Creating an ARRAYS:
+
+1. let x = [] //exmpty ARRAYS
+2. let x = [values] // creating array with values
+3. let x = new Array(no.of elements);
+
+NOTE: in javascript arrays are by default dynamic they can shrink and grow
+      In javascript an array may or may not contain homogeneous elements
+
+--> Every array contains a property called length which keeps track of a property called length
+
+1. Check if the given input is an array or not.
+
+var checkArrayOrNot = (arr) => {
+  return Array.isArray(arr);
+};
+
+var inputArr = [1,2,3,4]
+console.log(checkArrayOrNot(inputArr))   // true
+console.log(checkArrayOrNot([]))         // true
+console.log(checkArrayOrNot(''))         // false
+console.log(checkArrayOrNot({}))         // false
+console.log(checkArrayOrNot(true))       // false
+
+2. Create a copy of an Array.
+
+var createCopyOfArray = (arr) => {
+  return [...arr];
+};
+console.log(createCopyOfArray([1, 2, 3])); // [1,2,3]
+
+--> Array elements are indexed and the index starts from zero.
+
+3. Add an element in the beginning.
+
+var inputArr = [1, 2, 3];
+inputArr.unshift(4);
+console.log(inputArr); // [4, 1, 2, 3] -> MODIFIES ORIGINAL ARRAY.
+
+var arr = [1, 2, 3];
+var copiedArr = [...arr];
+copiedArr.unshift(4);
+console.log(copiedArr); // [4, 1, 2, 3] 
+console.log(arr); // [1, 2, 3] ->  DOES NOT MODIFY ORIGINAL ARRAY.
+
+4. Add an element in the end.
+
+var inputArr = [1, 2, 3];
+inputArr.push(4);
+console.log(inputArr); // [1, 2, 3, 4] -> MODIFIES ORIGINAL ARRAY.
+var arr = [1, 2, 3];
+var copiedArr = [...arr];
+copiedArr.push(4);
+console.log(copiedArr); // [1, 2, 3, 4] 
+
+5. Check if the given array is sorted or not.
+
+function isArraySorted(arr) {
+  for (let i = 0; arr.length; i++) {
+    if (arr[i + 1] < arr[i]) {
+      return false;
+    }
+    return true;
+  }
+}
+
+console.log(isArraySorted([1, 12, 23, 34]));   // true
+console.log(isArraySorted([4, 1, 2, 0]));      // false

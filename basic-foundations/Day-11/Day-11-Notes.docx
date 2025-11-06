@@ -1,0 +1,23 @@
+Advantages of writing addEventListeners instead of onclick attributes
+-----------------------------------------------------------------------
+
+-> onclick overrides out previous called functions
+
+btn1.onclick = "abc()"
+btn1.onclick = 'xyz()'
+
+-> abc() is overridden by xyz()
+
+
+Browser Object Model
+------------------------
+
+-> Object model - respresenting an object into pieces and arranging them in an hierarchial form.
+-> object based represntation of a web page in a hierarchial fashion with each html element as a node of the tree structure.
+
+BOM 
+-----
+
+topmost root object -> window
+
+document  navigation  location history screen sessionStorage localStorage alert prompt confirm (CHILD elements of window objects)

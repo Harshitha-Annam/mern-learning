@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-9</title>
+</head>
+<body>
+    <script src="./script.js">
+        console.log("This is going to be ignored");
+    </script>
+    <script>
+        console.log(sum(12, 13));
+    </script>
+    <button onclick = "alert('You clicked me'); showTextBoxValue()">Click</button>
+    <script>
+        function messageOnClick(){
+            let confirmed = confirm('Did you click me?');
+            console.log(confirmed);
+        }
+    </script>
+    <button onclick = 'messageOnClick()'>click to confirm</button>
+    <input type="text" id="textbox" oninput="showTextBoxValue()"/>
+    <script>
+        function showTextBoxValue (){
+            let textVal = document.getElementById('textbox').value;
+            console.log(textVal);
+        }
+    </script>
+    <input type="radio" name="colors" value="blue" onchange="changeColor('blue')"/>blue
+    <input type="radio" name="colors" value="red" onchange="changeColor('red')" />red
+    <input type="radio" name="colors" value="green" onchange="changeColor('green')" />green
+    <script>
+        function changeColor(newColor){
+            const body = document.querySelector('body');
+            console.log(document.querySelectorAll("input[type = 'radio']"))
+            body.style.backgroundColor = newColor; // do not use color as variable name since its a keyword
+        }
+    </script>
+    <input type="radio" name="colors" value="pink" onchange="changeColor()"/>pink
+    <input type="radio" name="colors" value="lime" onchange="changeColor()" />lime
+    <input type="radio" name="colors" value="aqua" onchange="changeColor()" />aqua
+    <script>
+        function changeColor(){
+            const body = document.querySelector('body');
+            body.style.backgroundColor = document.querySelector('input[name = "colors"]:checked').value;
+        }
+    </script>
+    
+</body>
+</html>

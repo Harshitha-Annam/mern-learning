@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-10</title>
+</head>
+<body>
+    <p>Hello World!</p>
+    <input type="text" onchange="alert('Hello div')" /> 
+    <!-- above on change is triggered when focus is blurred -->
+    <input type="text">
+    <label><input type="checkbox" name="" id="bold" value="bold" onchange="alert('state changed'); if(this.checked)document.querySelector('p').style.fontWeight = this.value; else document.querySelector('p').style.fontWeight = 'normal'; ">bold</label>
+    <!-- For checkbox onchange is triggered when checkbox state is changed -->
+    <select name="fonts" id="fonts" onchange="alert('You selected :'+ this.value); document.querySelector('p').style.fontFamily = this.value">
+        <option value="Monospace">apple</option>
+        <option value="sans-serif">mango</option>
+        <option value="Courier">banana</option>
+
+
+
+    </select>
+
+
+    <div>
+        <p id="p1">Timer</p>
+        <button onclick="startTimer(p1)">Start Timer</button>
+        <button onclick="stopTimer()">Stop Timer</button>
+    </div>
+    <div>
+        <select multiple size="6"  id="selectbox">
+            <option value="Apple">Apple</option>
+            <option value="Banana">Banana</option>
+            <option value="CustardApple">CustardApple</option>
+            <option value="DragonFruit">DragonFruit</option>
+            <option value="Guava">Guava</option>
+            <option value="Fig">Fig</option>
+        </select>
+
+
+    </div>
+    <div><button onclick="addSelected(selectbox, selectbox.selectedIndex)">></button><button onclick="addSelectedAll(selectbox)">>></button></div>
+    <select class="selected" multiple>
+
+    </select>
+    <script>
+        let id = 0;
+        function startTimer(p1)
+        {
+            let val = 0;
+            id = setInterval(() => p1.textContent = new Date().toLocaleTimeString(), 1000);
+        }
+        function stopTimer(){
+            clearInterval(id);
+        }
+
+        console.log('one');
+        console.log('two');
+        console.log('three');
+        setTimeout(() => console.log('four'), 0);
+        console.log('five');
+        console.log('six');
+        console.log('seven');
+        function addSelected(s, sidx) {
+            // console.log(s);
+            // const el = document.createElement('p');
+            // el.textContent = s.value;
+            
+            document.querySelector('.selected').add(s[sidx])
+            s.remove(s.selectedIndex)
+            // document.querySelector('.selected').appendChild(el);
+        }
+        function addSelectedAll(selectbox)
+        {
+            console.log(selectbox.length)
+            for(let i = 0; i < selectbox.length; i++)
+        {
+            const el = document.createElement('option');
+            el.textContent = selectbox[i].value;
+            document.querySelector('.selected').appendChild(el);
+        }
+        }
+    </script>
+</body>
+</html>

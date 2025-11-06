@@ -1,0 +1,219 @@
+--------Iterating through array
+
+let arr = [10, 20, 30, 40, 50];
+for(let a of arr)
+{
+    document.write(a + '<br>');
+}
+
+let arr = [[10, 20, 30, 40, 50], [60, 70, 80, 90, 100], [110, 120, 130, 140, 150]];
+
+for(let a of arr)
+{
+    document.writeln(a); // prints each array as an object with commas
+}
+
+for(let a of arr)
+{
+    for(let b of a)
+    {
+        document.writeln(b+ " ");
+
+    }
+    document.writeln("<br>");
+}
+
+
+Assignments on Arrays
+------------------------
+
+1D Arrays
+------------
+
+1. Linear/Sequential Search - WAP to search for a given element in an unsorted array.
+
+2. WAP program to check for number of occurances of a given number in an unsorted array.
+
+3. WAP to search for a given element in a sorted array.
+
+4. WAP to check for number of occurances of a given number in a sorted array.
+
+5. WAP to check for a given number in an array using binary search.
+
+
+2D Arrays
+----------
+
+1. Print a given 2D array in reverse order.
+
+2. Print the multiplication of 2x2 matrices.
+
+3. WAP print each digit of the given number in words. 
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++++++++++++++++++++++++FUNCTIONS+++++++++++++++++++++++++++++++++++
+
+-> How to create a function:
+   A function is a subroutine with its own block of code and will be executed whenever it is invoked or called in the program.
+   
+    Function Definition:
+     will not be executed till its called.
+
+   function functionName (param1, param2, ..., paramN(optional)) {
+
+     // statements
+
+     return statement; (optional)
+
+   }
+
+    Function call: functionName(arg1, arg2, ..., argN); // function definition will be executed
+
+-----------------------------------------------------
+Funtion definition types/ function signature types
+-----------------------------------------------------
+
+1. function with parameters and return statement
+2. function without parameters and return statement
+3. function with parameter without return statement
+4. function without parameter without return statement
+
+
+NOTES
+-------------
+
+-> we can define a function in head section and call it form body section. In this way definition and usage will be separated.
+-> Easy to debug and find the problems
+-> Learn how javascript interacts with html elements.
+
+
+
+------------------------------------------------------------------------------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 5</title>
+    <script>
+         function printHello(){
+            document.writeln("Hello");
+        }
+        function square(num){
+            return num * num;
+        }
+    </script>
+</head>
+<body>
+    <script src="./script.js"></script>
+    <script>
+       printHello();
+       document.writeln(square(5));
+    </script>
+</body>
+</html>
+
+
+output:
+--------
+10 20 30 40 50
+60 70 80 90 100
+110 120 130 140 150
+Hello 25
+
+-> if the return value is used multiple times, keep it in a variable, otherwise print it directly;
+
+for(; ;)
+{
+    // infinite loop
+}
+
+// Other way of writing FUNCTIONS
+
+const functionName = function (x, y)
+{
+    return x+y;
+}
+
+// anonymous FUNCTIONS
+
+-> no name but address of function is assigned to a variable.
+
+Normal function definition (Function Declaration)
+function functionName(num1, num2) {
+    return num1 + num2;
+}
+
+
+✅ Key properties:
+
+Hoisted: You can call this function before it’s defined in your code.
+
+It has its own name in the scope (i.e., functionName).
+
+Good for reusable utility functions that can be accessed anywhere in the scope.
+
+Example:
+
+sayHello(); // ✅ Works fine
+
+function sayHello() {
+  console.log("Hello!");
+}
+
+🧩 2️⃣ Function expression
+const functionName = function(num1, num2) {
+    return num1 + num2;
+};
+
+
+✅ Key properties:
+
+Not hoisted like declarations — you can’t call it before the line where it’s defined.
+
+It’s stored in a variable (functionName), so it behaves like a value.
+
+Often used for anonymous functions or callbacks.
+
+Can be easily passed around or used in closures.
+
+Example:
+
+sayHello(); // ❌ Error: Cannot access 'sayHello' before initialization
+
+const sayHello = function() {
+  console.log("Hello!");
+};
+
+⚙️ Internally:
+
+Feature	Function         Declaration	    Function Expression
+Hoisting	             ✅ Yes	            ❌ No
+Name required	         ✅ Yes	            ❌ Optional
+Called before defined    ✅ Yes	            ❌ No
+Stored in variable	     ❌ No	            ✅ Yes
+Common usage	         General functions	  Callbacks, closures, modular code
+
+
+-----------------recursion------------------------
+
+-> A function calling itself 
+
+
+*** WAP to find the factorial
+
+-> base condition
+-> recursive condition
+
+
+Assignment - FUNCTIONS
+------------------------------------------
+
+1. WAP recursive function power(x, n) which returns x to the power of n.
+
+-------Train hard to fight easy-----------
+
+
+-> always place default valued arguments to the left only after mandatory arguments.
+

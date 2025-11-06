@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-13</title>
+</head>
+<body>
+    <h1 id="h-1">MERN Batch 4</h1>
+    <button id="btn-1">Add 3rd Batch</button>
+    <script src="./script.js"></script>
+    <script>
+        const h1 = document.getElementById('h-1');
+        const btn1 = document.getElementById("btn-1");
+        btn1.addEventListener("click", function(){
+            console.log("Button clicked");
+
+            h1.textContent = "MERN Batch 3 + 4";
+            
+        })
+    </script>
+</body>
+</html>

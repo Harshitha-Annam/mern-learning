@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body onload="first.focus()">
+    <label>First Number <span style="color:red">*</span> : <input type="text" id="first" oninput="document.getElementById('result').value = '';" name="first-num" onblur="validate(this)" onkeydown="checkMessage(this)" onkeyup="checkMessage(this)"/><small id="error-1"  style="color:red">This field cannot be empty.</small></label><br/>
+    <label>Second Number <span style="color:red">*</span> : <input type="text" id="second" oninput="document.getElementById('result').value = ''; " name="second-num" onblur="validate(this)" onkeydown="checkMessage(this)" onkeyup="checkMessage(this)"/><small id="error-2" hidden="true">This field cannot be empty.</small></label><br/>
+    <label>Result: <input type="text" id="result" name="result"/></label><br/>
+    <button id="add" onclick="getResult('+', first, second, result)">add</button><br/>
+    <button id="sub" onclick="getResult('-',first, second, result)">sub</button><br/>
+    <button id="mul" onclick="getResult('*',first, second, result)">mul</button><br/>
+    <button id="div" onclick="getResult('/',first, second, result)">div</button><br/>
+    <script>
+        // const firstNum = document.getElementById('first').focus();
+        // const secondNum = document.getElementById('second-num');
+        // const result = document.getElementById('result');
+        function checkMessage(text){
+            document.getElementById('error-1').hidden = (text.value.length !== 0);
+        }
+        function validate(text){
+            if(!text.value.trim()) {text.focus();
+                
+            }
+            
+        }
+        function getResult(sign, first, second, result){
+            if(first.value.trim() && second.value.trim())
+        {
+            // if(sign === '+')
+            // result.value = Number(firstNum.value) + Number(secondNum.value);
+            // else if(sign === '-')
+            // result.value= Number(firstNum.value) - Number(secondNum.value);
+            // else if(sign === '*')
+            // result.value= Number(firstNum.value) * Number(secondNum.value);
+            // else
+            // result.value =Number(firstNum.value) / Number(secondNum.value);
+            switch(sign)
+            {
+                case '+' :  result.value = Number(first.value) + Number(second.value);
+                            break;
+                case '-' :  result.value = Number(first.value) - Number(second.value);
+                            break;
+                case '*' :  result.value = Number(first.value) * Number(second.value);
+                            break;
+                case '/' :  result.value = Number(first.value) / Number(second.value);
+                            break; 
+                default: alert("Something went wrong!");
+                            break;  
+            }
+        }
+        else{
+            alert("Enter valid Numbers");
+
+        }
+            
+
+        }
+    </script>
+</body>
+</html>

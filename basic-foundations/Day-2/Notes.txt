@@ -1,0 +1,68 @@
+--------- var vs const -------
+***we can redeclare a variable using var
+------------------------------------------
+var x = 10;
+var x = 20; // error
+-- function scoped when declared inside a function
+-- global scoped when declared outside the function
+
+
+***we cannot redeclare a variable using let
+-----------------------------------------------
+let x = 10;
+let x = 20; // error: x has already been declared
+x = 20; // redefining is fine
+-- let is block scoped when declared with in {}
+-- function scoped when declared within a function 
+
+Falsy values: 0, null, '', undefined
+Truthy values: 1, NaN, ' ', 'abc'
+
+Dialog Boxes:
+1. alert (show message) 
+2. prompt (take input) -- returns entered value as a string
+3. confirm (confirm an action) -- returns true if user clicks ok otherwise returns false
+
+if condition/boolean expression -> yields true then execute the block 1 else execute the bock 2
+{
+    statements block 1
+}
+else{
+    statements
+}
+-- based on the result of the boolean exp only one block is executed at a time
+
+LOOOOOOOOOOOOOOOOOOOOOOOPS
+
+-- if you want a statement or statements to be repeatedly executed then they should be put inside the loop.
+
+1. while 
+
+while(condition evaluates to true)
+{
+    // execute these statements
+    //(optional) change condition in some way(increment/decrement)
+}
+do {
+
+    //statements
+
+} while(condition check);
+// executes atleast once 
+// exit controlled loop
+
+for(initialization;condition check;increment/decrement)
+{
+    //execute statements
+}
+
+
+-- concept of infinite loops.
+-- to terminate a loop the condition must evaluate to false
+
+
+
+
+
+
+

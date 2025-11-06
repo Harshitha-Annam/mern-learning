@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Click Simulation</title>
+</head>
+<body>
+    <button id="btn">Click me</button>
+    <p id="msg">Waiting...</p>
+    <script>
+        const btn = document.getElementById('btn');
+        const msg = document.getElementById('msg');
+        btn.addEventListener('click', function(){
+            msg.textContent = "Button clicked!";
+            setTimeout(function(){
+                msg.textContent = "Thanks for clicking!";
+            }, 2000);
+        })
+    </script>
+</body>
+</html>

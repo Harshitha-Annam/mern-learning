@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 5</title>
+    <script>
+         function printHello(){
+            document.writeln("Hello");
+        }
+        function square(num){
+            return num * num;
+        }
+        function sum(num1, num2){
+            return num1 + num2;
+        }
+        function power(base, exponent){
+            return base**exponent;
+        }
+        function powerLoop(base, exponent){
+            let result = 1;
+            for(;exponent > 0; exponent--){
+                result *= base;
+            }
+            return result;
+        }
+        function fact(num)
+        {
+            if(num === 1|| num === 0) return 1;
+            return num*fact(num-1);
+        }
+        function defaultArgs(a=1, b, c=2)
+        {
+            document.writeln(a, b, c);
+        }
+    </script>
+    
+</head>
+<body>
+    <script src="./script.js"></script>
+    <script>
+       printHello();
+       document.writeln(square(5));
+       document.writeln(sum(10, 20));
+       document.writeln(power(5, 3));
+       document.writeln(powerLoop(5, 3));
+       document.writeln(fact(5));
+       document.writeln("Default Arguments:");
+       defaultArgs()
+       defaultArgs(10)
+       defaultArgs(10, 20)
+       defaultArgs(10, 20, 30)
+       // use a variable to store the return value of a function when the return value is needed multiple times
+    </script>
+</body>
+</html>

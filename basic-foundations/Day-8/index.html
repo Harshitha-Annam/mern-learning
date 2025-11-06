@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>body{
+    font-family: sans-serif;
+}</style>
+<body>
+    <script>
+        var book = {
+    title : "The love Hypothesis",
+    author : "Ali Hazelwood",
+    publisher : "Berkley Books",
+    price : 349.00,
+    noOfPages : 400,
+    printDetails : function()
+    {
+        document.write(`<h1>${book.title}</h1><h2>${book.author}</h2><h3>${book.publisher}</h3>`);
+    },
+    printDetailsUsingThis : function()
+    {
+        document.write(`<h1>${this.title}</h1><h2>${this.author}</h2><h3>${this.publisher}</h3>`);
+       
+    }
+    
+}
+for(let p in book)
+{
+    console.log(p + " " + book[p]);
+}
+book.printDetails();
+book.printDetailsUsingThis();
+
+var emp = {
+    id:101, 
+    name : "Harsha",
+    salary: 25000,
+    tenure : 3,
+    isSalaryHiked : false,
+    incrementSalary : function () 
+    {
+        if(!this.isSalaryHiked)
+        {
+            if(this.tenure <= 2)
+            {
+                this.salary = this.salary + this.salary * 0.1;
+            }
+            else if(this.tenure <= 4)
+            {
+                this.salary = this.salary + this.salary * 0.2;
+            }
+            else{
+                this.salary += this.salary * 0.3;
+            }
+        }
+    },
+
+    printDetails : function ()
+    {
+        console.log(this.salary);
+    }
+}
+
+emp.incrementSalary();
+emp.printDetails();
+
+let set = new WeakSet();
+// set.add(10);  --> error
+// set.add(20);  --> error
+// cannot add values only expects objects
+set.add(emp); // works because emp is an object
+set.add(book); // works because book is an object
+
+// for(let s of set)
+// {
+//     console.log(s); // leads to error because weakset is not iterable
+// }
+
+
+let wmap = new WeakMap();
+wmap.set(emp, 'employee details');
+console.log(wmap);
+    </script>
+</body>
+</html>

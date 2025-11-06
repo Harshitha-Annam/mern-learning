@@ -1,0 +1,111 @@
+Array reference 
+-----------------------
+ -> when an array is created and assigned to a variable, its base address is stored in the variable.
+ -> when the variable is assigned to another variable, the newly created variable also points to the same array.
+
+
+NOTE - single digit sum : trick: (num % 9)
+
+copying array using spread operator 
+-----------------------------------
+
+let a = [10, 20, 30, 40, 50];
+let b = [...a]; // creating a copy of the array  instead of storing the same reference
+
+--> changes made to a will not reflect in b and vice versa.
+
+Assigning each element of the array to individual variables : array destructuring
+------------------------------------------------------------
+
+-> let [x, y, z, g] = a;
+   document.writeln(`x : ${x} y: ${y} z : ${z} g: ${g}`);
+
+Rest operator
+-------------
+-> collects values into a single variable
+
+a = [10, 20, 30, 40, 50];
+
+let [y, ...z] = a; // rest operator
+
+[, y, z, g] = a; // first element not assigned  // trying to access x: error x is not defined
+
+ [x, , z, g] = a; // second element not assigned // trying to access y : error y is not defined
+
+when collecting - rest
+when expanding - spread
+
+document.writeln(typeof i); // number
+document.writeln(typeof j); // object 
+
+-> even if the array contains only two elements and if we use rest parameter - it still takes an array
+let [i, ...j] = arr; // array conatins only two elements
+
+i is number 
+j is object
+
+-> A rest element must be the last in the destructuring pattern.
+
+--> WAP Sum of elements in an array
+-------------------------------------
+
+let nums = [10, 20, 30, 40, 50];
+
+const s = sumOfArray(nums);
+
+function sumOfArray(nums)
+{
+    let sum = 0;
+    for(let el of nums)
+    {
+        sum += el;
+    }
+    return sum;
+}
+document.writeln( "Sum " + s);
+
+
+-> In javascript, the datatype of the parameter in the function definition depends up on the type of the argument passed during function invokation.
+
+Functions with variable number of arguments
+-------------------------------------------
+
+function sum(...x) // rest parameter
+{
+    let s = 0;
+    for(let i of x)
+    {
+        s += i
+    }
+    return s;
+}
+
+-> rest parameter collects variable number of arguments.
+
+
+Assignment 
+------------
+
+-> WAP create a function findElement which takes two params an array and element.
+
+------------------------------------------------------------------------------------------
+STRINGS
+------------------------------------------------------------------------------------------
+-> A string is a collection of characters. 
+-> A character can be a digit, alphabet, space, special characters.
+
+-> In javasript, strings are immutable. (characters cannot be modified)
+-> all string characters are indexed
+
+
+-> print characters of string in reverse order
+for(let i = str.length; i>=0;i--) {
+    document.writeln(str[i]);
+}
+
+-> str.indexOf('to') - returns the starting index of the substring if it exists otherwise returns -1.
+-> str.lastIndexOf('to') - returns the last occurance index of the substring if it exists otherwise return -1.
+-> str.indexOf('to', 10) - starts searching for string from index 10 and returns starting index of the substring if it exists otherwise return -1.
+-> str.includes('substring') - returns true if the substring exists in the string otherwise returns false.
+-> str.includes('substr', i) - starts searching from ith index and returns true if it exists otherwise returns false.
+-> str.slice(start(optional), end(optional)) - returns a substring from index start to index end-1.

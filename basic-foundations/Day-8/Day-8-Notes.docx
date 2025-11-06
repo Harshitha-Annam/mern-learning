@@ -1,0 +1,53 @@
+JavaScript Objects
+------------------------------+
+
+-> How to create a javascript object?
+
+--> if a bunch of individual variables are related and need to be treated as a single unit then they can be
+defined in an object.
+
+--> binding/wrapping properties of a single entity into a single unit is considered as a class in javascript.
+
+--> let book = {
+    title : "The love Hypothesis",
+    author : "Ali Hazelwood",
+    publisher : "Berkley Books",
+    price : 349.00,
+    noOfPages : 400,
+    printDetails : function()
+    {
+        document.write(`<h1>${title}</h1><h2>${author}</h2><h3>${publisher</h3>}`);
+    }
+    
+}
+
+-> object properties can also be functions.
+-> JavaScript Objects are not JSON, there are some differences.
+-> JSON is a text string format.
+-> JavaScript objects can also contain functions defined in it.
+-> When a function is defined in a JS object then that function becomes a memberof that object so it is called
+member function can also be called methods.
+-> if methods defined in JS object nee access any property of its object then they should prefid the internal 
+reference variable called this.
+-> this is an internal reference variable which always refers the current object.
+
+
+-> Set
+---------------------------
+-> values / objects
+
+
+-> Set is iterable but weakSet is not iterable
+
+-> Set works with values and objects but weakSet works with only objects.
+-> WeakSet will not retain the objects which does not have external reference.
+
+
+Maps
+-----
+-> maps key can be a value or an object reference
+-> WeakMap will only store objects as key, here key cannot be a value.
+-> weakmaps key cannot be a literal.
+-> weak map is not iterable. trying to iterate through a weakmap leads to an error.
+-> values(), keys(), entries() methods do not exist for WeakMap.
+

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+    <style>
+        body{
+            max-width: 600px;
+            left:50%;
+            transform: translate(50%, 0);
+        }
+        table{
+            border: 1;
+        }
+        td{
+            padding:0.5rem 1rem;
+        }
+        .detail-container{
+            margin: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <form class="detail-form">
+        <label for="employee-id"> Employee Id: <input type="text" name="employee-id" id="employee-id" /></label>
+        <br><br>
+        <label for="employee-name">Employee Name:  <input type="text" name="employee-name" id="employee-name" /></label>
+        <br/><br/>
+        <label for="salary">Employee Salary: <input type="number" name="salary" id="salary" /></label>
+        <br/><br/>
+        <button id="submit">ADD</button>
+    </form>
+    <section class="detail-container">
+        <table border="1" cellspacing="0">
+            <thead>
+                <tr>
+                    <td>Employee Id</td>
+                    <td>Employee Name</td>
+                    <td>Employee Salary</td>
+                </tr>
+            </thead>
+            <tbody class="details-list">
+                
+            </tbody>
+        </table>
+    </section>
+
+    <script src="./script.js"></script>
+</body>
+</html>
