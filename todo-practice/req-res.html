@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2200" viewBox="0 0 1200 2200" font-family="Segoe UI, Roboto, Arial" >
+  <style>
+    .box { fill:#ffffff; stroke:#2b2f33; stroke-width:2; rx:8; }
+    .proc { fill:#f7fbff; stroke:#2b7cff; stroke-width:2; rx:6; }
+    .term { fill:#f6fff2; stroke:#2d8f3b; stroke-width:2; rx:6; }
+    .note { fill:#fff9e6; stroke:#d9a700; stroke-width:1.5; rx:6; }
+    .text { font-size:13px; fill:#111; }
+    .title { font-size:18px; font-weight:600; }
+    .arrow { stroke:#444; stroke-width:2; fill:none; marker-end: url(#arrowhead); }
+    .small { font-size:11px; fill:#333; }
+    .decision { fill:#fff3fb; stroke:#c24ca0; stroke-width:2; rx:6; }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#444" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="40" y="36" class="title">End-to-end HTTP Request / Response Flow (Client ↔ Network ↔ Server ↔ Network ↔ Client)</text>
+
+  <!-- CLIENT SIDE: fetch() -->
+  <g transform="translate(40,70)">
+    <rect x="0" y="0" width="520" height="90" class="box"/>
+    <text x="14" y="26" class="text" font-weight="600">Client (Browser JS)</text>
+    <text x="14" y="48" class="text">1) call: <tspan font-family="monospace">fetch(url, options)</tspan></text>
+    <text x="14" y="68" class="small">Creates Request object | returns Promise resolving to <tspan font-family="monospace">Response</tspan></text>
+  </g>
+
+  <!-- Create Request object -->
+  <g transform="translate(40,180)">
+    <rect x="0" y="0" width="520" height="110" class="proc"/>
+    <text x="14" y="22" class="text" font-weight="600">Browser Networking Stack</text>
+    <text x="14" y="44" class="text">2) Build raw HTTP request bytes:</text>
+    <text x="14" y="64" class="small">- Start-line: <tspan font-family="monospace">GET /api/v1/todos HTTP/1.1</tspan></text>
+    <text x="14" y="84" class="small">- Headers: Host, Accept, Authorization, Content-Type, etc.</text>
+    <text x="14" y="102" class="small">- Body: already stringified / encoded (if present)</text>
+  </g>
+
+  <!-- DNS/TCP/TLS -->
+  <g transform="translate(40,310)">
+    <rect x="0" y="0" width="520" height="160" class="note"/>
+    <text x="14" y="22" class="text" font-weight="600">Network prep</text>
+    <text x="14" y="44" class="small">3) Optional: DNS lookup → resolve domain to IP</text>
+    <text x="14" y="64" class="small">4) TCP connection established (three-way handshake)</text>
+    <text x="14" y="84" class="small">5) Optional: TLS handshake (client/server certs, create session keys)</text>
+    <text x="14" y="104" class="small">6) HTTP bytes sent over TCP (segmented into packets)</text>
+    <text x="14" y="126" class="small">Network-level failures may occur here (DNS error, timeout, TLS failure)</text>
+  </g>
+
+  <!-- Arrow to Server -->
+  <!-- <path d="M300 470 L640 470" class="arrow" />
+  <text x="460" y="456" class="small">TCP: packets containing HTTP bytes</text> -->
+
+  <!-- SERVER: Listening -->
+  <g transform="translate(660,120)">
+    <rect x="0" y="0" width="520" height="80" class="box"/>
+    <text x="14" y="26" class="text" font-weight="600">Server (Operating System / Node.js)</text>
+    <text x="14" y="48" class="small">7) Server socket receives TCP packets; OS reassembles stream and hands to process</text>
+  </g>
+
+  <!-- Node/Express Incoming -->
+  <g transform="translate(660,220)">
+    <rect x="0" y="0" width="520" height="150" class="proc"/>
+    <text x="14" y="24" class="text" font-weight="600">Node.js / HTTP Parser</text>
+    <text x="14" y="46" class="small">8) Node's HTTP parser reads bytes and constructs a <tspan font-family="monospace">IncomingMessage</tspan></text>
+    <text x="14" y="66" class="small"> - parses start-line → status not present (request)</text>
+    <text x="14" y="86" class="small"> - parses headers (Content-Type, Content-Length)</text>
+    <text x="14" y="106" class="small"> - provides stream API for request body (readable stream)</text>
+    <text x="14" y="126" class="small">9) Express wraps <tspan font-family="monospace">req</tspan> (IncomingMessage) and creates <tspan font-family="monospace">res</tspan> (ServerResponse)</text>
+  </g>
+
+  <!-- Express Processing -->
+  <g transform="translate(660,390)">
+    <rect x="0" y="0" width="520" height="320" class="box"/>
+    <text x="14" y="28" class="text" font-weight="600">Express / Route Handler</text>
+
+    <text x="14" y="56" class="small">10) Middleware: auth, body-parsers, validation, logging</text>
+    <text x="14" y="76" class="small">11) Body parser reads request stream &amp; converts bytes → JS object (JSON.parse on the server)</text>
+    <text x="14" y="96" class="small">12) Business logic executes (DB calls, computations)</text>
+    <text x="14" y="116" class="small">13) Prepare response object in JS (e.g., <tspan font-family="monospace">{ success: true, updatedTask }</tspan>)</text>
+    <text x="14" y="136" class="small">14) Use <tspan font-family="monospace">res.status(200).json(obj)</tspan> or <tspan font-family="monospace">res.send()</tspan></text>
+
+    <rect x="14" y="160" width="490" height="120" class="proc"/>
+    <text x="26" y="182" class="small">15) <tspan font-family="monospace">res.json(obj)</tspan> does:</text>
+    <text x="26" y="200" class="small"> - JSON.stringify(obj) → produces JSON string</text>
+    <text x="26" y="218" class="small"> - Sets header: <tspan font-family="monospace">Content-Type: application/json; charset=utf-8</tspan></text>
+    <text x="26" y="236" class="small"> - Calls <tspan font-family="monospace">res.send(string)</tspan> which writes bytes to socket</text>
+    <text x="26" y="254" class="small"> - Returns the <tspan font-family="monospace">res</tspan> object (server-side only)</text>
+  </g>
+
+  <!-- Decision: errors -->
+  <g transform="translate(660,740)">
+    <rect x="0" y="0" width="520" height="120" class="decision"/>
+    <text x="14" y="26" class="text" font-weight="600">Possible Server Responses / Errors (4xx / 5xx)</text>
+    <text x="14" y="48" class="small"> - Input validation error → 400 / 422</text>
+    <text x="14" y="66" class="small"> - Auth error → 401</text>
+    <text x="14" y="84" class="small"> - Forbidden → 403</text>
+    <text x="14" y="102" class="small"> - Not found → 404 | Conflict → 409 | Server error → 500</text>
+  </g>
+
+  <!-- Server writes bytes back
+  <path d="M1180 820 L1200 820" class="arrow" />
+  <path d="M1200 820 L300 820" class="arrow" /> -->
+
+  <!-- Network returning to client -->
+  <g transform="translate(40,840)">
+    <rect x="0" y="0" width="520" height="110" class="note"/>
+    <text x="14" y="24" class="text" font-weight="600">Network: server → client</text>
+    <text x="14" y="46" class="small">16) ServerResponse writes bytes to socket</text>
+    <text x="14" y="66" class="small">17) TCP: server sends packets → network routing → client receives packets</text>
+    <text x="14" y="86" class="small">18) Possible network-level issues: packet loss, timeouts, TLS errors</text>
+  </g>
+
+  <!-- Browser receives -->
+  <g transform="translate(40,960)">
+    <rect x="0" y="0" width="520" height="160" class="proc"/>
+    <text x="14" y="24" class="text" font-weight="600">Browser: receive and parse</text>
+    <text x="14" y="46" class="small">19) Browser TCP stack reassembles packets into byte stream</text>
+    <text x="14" y="66" class="small">20) Browser HTTP parser reads start-line &amp; headers → constructs a <tspan font-family="monospace">Response</tspan>-like internal structure</text>
+    <text x="14" y="86" class="small">21) Body is available as a stream (ReadableStream) or fully buffered</text>
+    <text x="14" y="106" class="small">22) Browser exposes a Web API <tspan font-family="monospace">Response</tspan> object to JavaScript</text>
+    <text x="14" y="126" class="small"> - has methods: <tspan font-family="monospace">response.json(), response.text(), response.arrayBuffer()</tspan></text>
+    <text x="14" y="146" class="small"> - has properties: <tspan font-family="monospace">status, headers, ok</tspan></text>
+  </g>
+
+  <!-- Client parsing -->
+  <g transform="translate(40,1140)">
+    <rect x="0" y="0" width="520" height="140" class="box"/>
+    <text x="14" y="26" class="text" font-weight="600">Client JS: using the Response</text>
+    <text x="14" y="48" class="small">23) In your code: <tspan font-family="monospace">const response = await fetch(...)</tspan></text>
+    <text x="14" y="68" class="small">24) Then: <tspan font-family="monospace">const data = await response.json()</tspan></text>
+    <text x="14" y="88" class="small"> - Browser does JSON.parse on received string → JS object</text>
+    <text x="14" y="108" class="small">25) Now you have a JS object in client code: render UI, handle errors, etc.</text>
+  </g>
+
+  <!-- Note about objects not crossing -->
+  <g transform="translate(40,1296)">
+    <rect x="0" y="0" width="1120" height="86" class="term"/>
+    <text x="14" y="30" class="text" font-weight="600">Important: server-side objects never cross the wire</text>
+    <text x="14" y="54" class="small">The Node.js <tspan font-family="monospace">res</tspan>/<tspan font-family="monospace">req</tspan> objects live only in server memory. Browser constructs its own <tspan font-family="monospace">Response</tspan> object from parsed bytes.</text>
+  </g>
+
+  <!-- Detailed low-level steps -->
+  <g transform="translate(40,1400)">
+    <rect x="0" y="0" width="1120" height="560" class="box"/>
+    <text x="14" y="28" class="text" font-weight="600">Detailed low-level sequence (numbered timeline)</text>
+
+    <text x="26" y="60" class="small">1. JS code calls <tspan font-family="monospace">fetch()</tspan>. Browser creates internal Request.</text>
+    <text x="26" y="84" class="small">2. Browser resolves DNS if needed (may use cache).</text>
+    <text x="26" y="108" class="small">3. Browser opens TCP socket (or reuses existing connection via keep-alive).</text>
+    <text x="26" y="132" class="small">4. TLS handshake (if HTTPS): negotiate ciphers, verify certs, derive symmetric keys.</text>
+    <text x="26" y="156" class="small">5. Browser constructs HTTP request start-line, headers, body bytes. (If body is JSON, code usually did JSON.stringify earlier.)</text>
+    <text x="26" y="180" class="small">6. Browser writes bytes to TCP, kernel sends IP/TCP packets on the wire.</text>
+    <text x="26" y="204" class="small">7. Server kernel receives packets, reassembles stream, pushes bytes to listening socket for Node process.</text>
+    <text x="26" y="228" class="small">8. Node HTTP parser consumes bytes, parses request-line &amp; headers, emits <tspan font-family="monospace">IncomingMessage</tspan>.</text>
+    <text x="26" y="252" class="small">9. Express middleware may read request stream; body-parser buffers body and runs JSON.parse → JS object for handlers.</text>
+    <text x="26" y="276" class="small">10. Application code performs DB calls / logic → prepares JS response object (in memory only).</text>
+    <text x="26" y="300" class="small">11. Call <tspan font-family="monospace">res.json(obj)</tspan> → Node calls <tspan font-family="monospace">JSON.stringify(obj)</tspan> producing a string.</text>
+    <text x="26" y="324" class="small">12. Node sets headers and writes string bytes to <tspan font-family="monospace">ServerResponse</tspan> socket buffer, then calls <tspan font-family="monospace">res.end()</tspan>.</text>
+    <text x="26" y="348" class="small">13. Kernel sends TCP packets back to client with the response bytes.</text>
+    <text x="26" y="372" class="small">14. Browser reassembles TCP stream, verifies TLS decryption, and passes bytes to the HTTP parser.</text>
+    <text x="26" y="396" class="small">15. Browser's HTTP parser constructs a <tspan font-family="monospace">Response</tspan>-like object with headers/stream and returns it to JS <tspan font-family="monospace">fetch()</tspan> Promise.</text>
+    <text x="26" y="420" class="small">16. Client JS calls <tspan font-family="monospace">response.json()</tspan> which reads the body stream (if not already buffered) and does <tspan font-family="monospace">JSON.parse()</tspan> to produce a JS object.</text>
+    <text x="26" y="444" class="small">17. Client code receives parsed object and uses it. Any server runtime objects &amp; prototypes are not transferred — only data values.</text>
+
+    <text x="26" y="488" class="small">Notes:</text>
+    <text x="46" y="508" class="small">• The server's <tspan font-family="monospace">res</tspan> object is a helper to write bytes and manage headers, status, cookies, streaming, etc.</text>
+    <text x="46" y="526" class="small">• If you log <tspan font-family="monospace">console.log(res.status(200).json(...))</tspan>, you're logging the <tspan font-family="monospace">res</tspan> object returned by the method — not the JSON string sent to client.</text>
+    <text x="46" y="544" class="small">• Errors can occur at multiple layers: client-side code, browser networking, DNS/TLS, server parser, application logic, DB, or on the return path.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="2036" class="small">Generated flowchart: shows conversions &amp; where serialization (JSON.stringify) and parsing (JSON.parse / response.json()) happen. Server-objects never cross the wire — only bytes do.</text>
+
+</svg>
+
+</body>
+</html>

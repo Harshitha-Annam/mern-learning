@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Playground</title>
+</head>
+<body>
+    
+    <button id="dec">-</button>
+     <span id="counter">0</span>
+    <button id="inc">+</button>
+    <script>
+        const incBtn = document.getElementById("inc");
+        const decBtn = document.getElementById("dec");
+        const counter = document.getElementById("counter");
+        let count = 0;
+        decBtn.addEventListener('click', () => {
+            if(count == 0) {
+                decBtn.disabled = true;
+                return;}
+            counter.textContent = `${--count}`;
+
+        });
+        incBtn.addEventListener('click', () => {
+            if(decBtn.disabled) decBtn.disabled=false;
+            counter.textContent = `${++count}`;
+
+        });
+    </script>
+</body>
+</html>

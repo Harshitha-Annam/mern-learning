@@ -1,0 +1,24 @@
+{
+  "name": "vite-todo-app",
+  "version": "1.0.0",
+  "description": "a customized kanban board app built with vite, appwrite as backend and Javascript DOM as frontend.",
+  "scripts": {
+    "dev" : "vite dev"
+  },
+  "keywords": [
+    "node",
+    "appwrite",
+    "app",
+    "todo-app",
+    "vite",
+    "npm"
+  ],
+  "author": "Harshitha Annam",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^7.2.6"
+  },
+  "dependencies": {
+    "appwrite": "^21.4.0"
+  }
+}

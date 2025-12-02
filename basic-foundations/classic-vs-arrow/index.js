@@ -33,9 +33,9 @@ Student.prototype.setFirstName = function(firstname){
 const sundeeep = new Student("Sundeeep", "Dasari", "2301050100", "sundeeepdev@gmail.com", "6305309431")
 const sathwik = new Student("Sathwik", "Dasari", "1234565432", "sathwik@gmail.com", "23456765432");
 
-console.log(sundeeep.getFirstName());
-console.log(sundeeep.setFirstName("Sandeep"))
-console.log(sundeeep.getAllDetails());
+// console.log(sundeeep.getFirstName());
+// console.log(sundeeep.setFirstName("Sandeep"))
+// console.log(sundeeep.getAllDetails());
 
 /**
  * 1. new object {} will be created and will be assigned to "sundeeep"
@@ -43,3 +43,4 @@ console.log(sundeeep.getAllDetails());
  * 3. Constructor function will be called, the arguments will be placed to the respective params.
  *
  */
+console.log(sathwik.__proto__.__proto__)
